@@ -1,0 +1,407 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Packages ---
+\usepackage{lmodern}   % Latin Modern fonts (sharper than default)
+\usepackage[T1]{fontenc} % correct font encoding for pdf
+\usepackage{microtype} % improves spacing and appearance
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, positioning, calc}
+
+% --- Fix for Fancyhdr Warning ---
+\setlength{\headheight}{15pt}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{corollary}{Corollary}
+\newtheorem{procedure}{Procedure}
+
+% --- Custom Commands ---
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+
+% --- Header/Footer Setup ---
+\pagestyle{fancy}
+\fancyhf{} % clear all headers/footers
+
+% First page header
+\fancypagestyle{firstpage}{
+    \fancyhf{}            % clear all
+    \lhead{Computing Galois Groups}    % your name on left
+    \chead{Kok Ying Hao}
+    \rhead{\today}        % date on right (optional)
+    \cfoot{\thepage}      % page number in center
+}
+
+% Other pages header/footer
+\fancyhead[L]{Computing Galois Groups} % left header
+\fancyhead[R]{\today}                  % right header
+\fancyfoot[C]{\thepage}                % center footer
+
+% --- TikZ Styles ---
+\tikzset{
+    decision/.style = {draw, rectangle, rounded corners=3pt, align=center, inner sep=6pt, text width=5cm, fill=gray!5, font=\small},
+    outcome/.style = {draw, rectangle, align=center, inner sep=4pt, minimum width=1cm, font=\small},
+    arrow/.style = {draw, -{Latex}, thick},
+    label/.style = {midway, fill=white, font=\footnotesize, inner sep=2pt}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+% =========================================================
+% SECTION 1: BASIC SETUP
+% =========================================================
+\section{Computing Galois Groups}
+
+\subsection*{Basic Setup}
+Let $f(x) \in K[x]$ be a separable polynomial of degree $n$. Let $L$ be its splitting field over $K$ and $\alpha_1, \dots, \alpha_n$ be the roots of $f$. The Galois group acts on the set of roots $\sigma : \alpha_i \to \sigma(\alpha_i)$. So, we have an embedding:
+\[ \Gal(L/K) \hookrightarrow S_n \]
+
+\begin{itemize}
+    \item For a degree $n$ polynomial, the Galois group must be a transitive subgroup of $S_n \iff f$ is irreducible.
+    \item Let $f \in \Q[x]$ be irreducible and $\deg f = p$ prime. Let $L \subseteq \C$ be the splitting field of $f$ over $\Q$. If $\text{Root}_f(L) = \{\alpha_1, \dots, \alpha_{p-2}, \alpha_{p-1}, \alpha_p\}$ and suppose $\alpha_1, \dots, \alpha_{p-2}$ are real numbers but $\alpha_{p-1}, \alpha_p$ are not, then $\Gal(L/\Q) \cong S_p$.
+\end{itemize}
+
+\noindent \textit{Note:} A subgroup $G \leq S_n$ is called transitive if $\exists x \in \{1, \dots, n\}$ such that $Gx = \{1, \dots, n\}$ (i.e., there is only one orbit).
+
+\subsection*{Transitive Subgroups of $\deg f = n$, $1 \le n \le 5$}
+\begin{align*}
+    n=1 &: S_1, \text{ trivial group} \\
+    n=2 &: S_2 \cong \Z_2 \\
+    n=3 &: S_3, ~ A_3 \cong \Z_3 \\
+    n=4 &: S_4, ~ A_4, ~ V_4, ~ D_8, ~ C_4 \\
+    n=5 &: S_5, ~ A_5, ~ D_{10}, ~ C_5, ~ F_{20}
+\end{align*}
+
+\noindent Here, $V_4 = \{1, (12)(34), (13)(24), (14)(23)\}$ is the Klein 4-group and $F_{20} = \langle a, b \mid a^5=b^4=1, \ bab^{-1}=a^2 \rangle$ is the Frobenius group of order 20.
+
+\subsection*{Cycle Types for $n=4, n=5$}
+
+\begin{center}
+\begin{tabular}{|c||c|c|c|c|c|}
+\hline
+Type & $S_4$ & $A_4$ & $D_8$ & $C_4$ & $V_4$ \\
+\hline
+$(1,1,1,1)$ & 1 & 1 & 1 & 1 & 1 \\
+\hline
+$(1,1,2)$ & 6 & & 2 & & \\
+\hline
+$(2,2)$ & 3 & 3 & 3 & 1 & 3 \\
+\hline
+$(1,3)$ & 8 & 8 & & & \\
+\hline
+$(4)$ & 6 & & 2 & 2 & \\
+\hline
+Sum & 24 & 12 & 8 & 4 & 4 \\
+\hline
+\end{tabular}
+\quad
+\begin{tabular}{|c||c|c|c|c|c|}
+\hline
+Type & $S_5$ & $A_5$ & $F_{20}$ & $D_{10}$ & $C_5$ \\
+\hline
+$(1,1,1,1,1)$ & 1 & 1 & 1 & 1 & 1 \\
+\hline
+$(1,1,1,2)$ & 10 & & & & \\
+\hline
+$(1,1,2,2)$ & 15 & 15 & 5 & 5 & \\
+\hline
+$(1,1,3)$ & 20 & 20 & & & \\
+\hline
+$(2,3)$ & 20 & & & & \\
+\hline
+$(1,4)$ & 30 & & 10 & & \\
+\hline
+$(5)$ & 24 & 24 & 4 & 4 & 4 \\
+\hline
+Sum & 120 & 60 & 20 & 10 & 5 \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+% =========================================================
+% SECTION 2: CUBICS
+% =========================================================
+\section{Galois Groups of Irreducible Cubics}
+
+\subsection*{Discriminant}
+Let $f \in K[x]$, $L$ be the splitting field of $f$ over $K$, with $f = a(t-\alpha_1) \dots (t-\alpha_n)$. Define the discriminant of $f$, $D_f$ to be
+\begin{equation*}
+    D_f = \left( \prod_{i<j} (\alpha_i - \alpha_j) \right)^2 = (-1)^{\binom{n}{2}} \prod_{i \ne j} (\alpha_i - \alpha_j)
+\end{equation*}
+
+\noindent \textbf{Common cases:}
+\begin{align*}
+    f &= x^3 + bx^2 + cx + d &\quad \longrightarrow \quad & D_f = b^2c^2 - 4c^3 - 4b^3d - 27d^2 + 18bcd \\
+    f &= x^3 + px + q &\quad \longrightarrow \quad & D_f = -4p^3 - 27q^2 
+\end{align*}
+
+\vspace{1em}
+
+\begin{theorem}
+Let $f(x) \in K[x]$ be a separable polynomial of degree $n$. If $K$ does not have characteristic 2, the Galois group of $f(x)$ over $K$ is a subgroup of $A_n \iff D_f$ is a square in $K$.
+\end{theorem}
+
+\begin{procedure}[Finding Galois Groups of Irreducible Cubics] \mbox{}\\
+Let $K$ be a field not having characteristic 2 and $f(x)$ be a separable, irreducible cubic in $K[x]$. Then:
+
+\begin{center}
+\begin{tikzpicture}[node distance=2cm]
+    \node (start) [decision] {$D_f$ is a square in $K$};
+    
+    % Branches
+    \node (yes) [outcome, below left=1.5cm and 0.5cm of start] {$A_3 \cong \Z_3$ \\ (cyclic)};
+    \node (no) [outcome, below right=1.5cm and 0.5cm of start] {$S_3$ \\ (non-cyclic)};
+
+    % Arrows
+    \draw [arrow] (start) -| (yes) node[label, pos=0.25] {Yes};
+    \draw [arrow] (start) -| (no) node[label, pos=0.25] {No};
+\end{tikzpicture}
+\end{center}
+\end{procedure}
+
+\vspace{1em}
+\begin{corollary}
+    We have a family of cubics with Galois group $A_3 \cong \Z_3$:
+\[ X^3 - (k^2+k+7)X + (k^2+k+7) \quad \text{for any } k \in \Z. \]
+\end{corollary} 
+
+\newpage
+
+% =========================================================
+% SECTION 3: QUARTICS
+% =========================================================
+\section{Galois Groups of Irreducible Quartics}
+
+\subsection*{Discriminant Formulas}
+For the general quartic $f = x^4 + bx^3 + cx^2 + dx + e$, the discriminant $D_f$ is
+\begin{align*}
+        D_f &= 256e^3 - 192bde^2 - 128c^2e^2 + 144cd^2e - 27d^4 + 144b^2ce^2 \\
+    &~~~- 6b^2d^2e - 80bc^2de + 18bcd^3 + 16c^4e - 4c^3d^2 - 27b^4e^2 \\
+    &~~~+ 18b^3cde - 4b^3d^3 - 4b^2c^3e + b^2c^2+d^2
+\end{align*}
+
+\noindent \textbf{Common cases:}
+\begin{align*}
+    f &= x^4 + cx^2 + dx + e &\quad \longrightarrow \quad & D_f = 16c^4e - 4c^3d^2 - 128c^2e^2 + 144cd^2e - 27d^4 + 256e^3 \\
+    f &= x^4 + ax + b &\quad \longrightarrow \quad & D_f = -27a^4 + 256b^3 \\
+    f &= x^4 + ax^2 + b &\quad \longrightarrow \quad & D_f = 16b(a^2-4b)^2
+\end{align*}
+\vspace{1em}
+\subsection*{The Resolvent Cubic}
+\begin{definition}
+Define the resolvent cubic for a quartic $f = x^4 + a_3x^3 + a_2x^2 + a_1x + a_0$ to be:
+\[ g(x) = x^3 - a_2x^2 + (a_1a_3 - 4a_0)x + (4a_0a_2 - a_1^2 - a_0a_3^2) \]
+\end{definition}
+
+\begin{theorem}
+The resolvent cubic and the quartic $f$ have the same discriminant.
+\end{theorem}
+
+\begin{procedure}[Finding Galois Groups of Irreducible Quartics] \mbox{}\\
+Again, assume $K$ is a field not having characteristic 2.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.5cm]
+    \node (root) [decision] {$D_f$ is a square in $K$};
+    
+    % Level 2 Nodes
+    \node (yes) [decision, below left=1.5cm and 0.5cm of root, text width=4cm] {Resolvent cubic of $f$ irreducible over $K$?};
+    \node (no) [decision, below right=1.5cm and 0.5cm of root, text width=4cm] {Resolvent cubic of $f$ irreducible over $K$?};
+    
+    % Level 1 Arrows
+    \draw [arrow] (root) -| (yes) node[label, pos=0.25] {Yes};
+    \draw [arrow] (root) -| (no) node[label, pos=0.25] {No};
+    
+    % Level 3 Nodes (Branches from Yes)
+    \node (A4) [outcome, below left=1.5cm and -0.5cm of yes] {$A_4$};
+    \node (V4) [outcome, below right=1.5cm and -0.5cm of yes] {$V_4$};
+    \draw [arrow] (yes) -- (A4) node[label, left] {Yes};
+    \draw [arrow] (yes) -- (V4) node[label, right] {No};
+    
+    % Level 3 Nodes (Branches from No)
+    \node (S4) [outcome, below left=1.5cm and -0.5cm of no] {$S_4$};
+    \node (D8C4) [outcome, below right=1.5cm and -0.5cm of no] {$D_8$ or $C_4$};
+    \draw [arrow] (no) -- (S4) node[label, left] {Yes};
+    \draw [arrow] (no) -- (D8C4) node[label, right] {No};
+\end{tikzpicture}
+\end{center}
+\end{procedure}
+
+\vspace{1em}
+\noindent We have a partial way to decide whether a Galois group is $D_8$ or $C_4$ over $\Q$.
+\begin{theorem}
+Let $f(x)$ be an irreducible quartic in $\Q[x]$. If $\Gal(f) \cong C_4$, then $D_f > 0$. Therefore, if the Galois group is either $D_8$ or $C_4$ and $D_f < 0$, then $\Gal(L/K) \cong D_8$.
+\end{theorem}
+
+\newpage
+
+% =========================================================
+% SECTION 4: KAPPE-WARREN
+% =========================================================
+\section{Distinguishing $C_4$ vs $D_8$ (General)}
+
+\begin{theorem}[Kappe, Warren]
+Let $K$ be a field not of characteristic 2, $f$ be an irreducible monic quartic $\in K[x]$ with discriminant $D_f$. Suppose $D_f$ is not a square in $K$ and the resolvent cubic of $f$ has a unique root $r' \in K$ (reducible in $K[x]$). Then:
+\begin{itemize}
+    \item $\Gal(L/K) \cong C_4$ if both $X^2+aX+(b-r')$ and $X^2-r'X+d$ split over $K(\sqrt{D_f})$.
+    \item $\Gal(L/K) \cong D_8$ otherwise.
+\end{itemize}
+\end{theorem}
+
+\noindent \textit{Note:} Since $X^2+aX+(b-r')$ and $X^2-r'X+d$ split completely over $K(\sqrt{D_f})$ iff their discriminants $a^2-4(b-r')$ and $r'^2-4d$ are squares in $K(\sqrt{D_f})$. In the (omitted) proof of the above theorem, these discriminants are 0 or non-squares in $K$. A non-square in $K$ is a square in $K(\sqrt{D_f}) \iff$ its product with $D_f$ is a square.
+
+\vspace{1em}
+\begin{procedure}[Distinguishing $C_4$ vs $D_8$] \mbox{}\\
+From before, $K$ is assumed to be field not of characteristic 2.
+\begin{center}
+\begin{tikzpicture}[node distance=2cm]
+    \node (check) [decision, text width=4cm] {Both $(a^2-4(b-r'))D_f$ and $(r'^2-4d)D_f$ are squares in $K$};
+    
+    \node (yes) [outcome, below left=1.5cm and 1cm of check] {$C_4$};
+    \node (no) [outcome, below right=1.5cm and 1cm of check] {$D_8$};
+
+    \draw [arrow] (check) -| (yes) node[label, pos=0.25] {Yes};
+    \draw [arrow] (check) -| (no) node[label, pos=0.25] {No};
+\end{tikzpicture}
+\end{center}
+\end{procedure}
+
+\vspace{1em}
+\begin{corollary}
+Let $f(X) = X^4 + bX^2 + d$ be irreducible in $K[X]$, where $K$ does not have characteristic 2. We have its Galois group be:
+\begin{enumerate}[label=(\roman*)]
+    \item $V_4$ if $d$ is a square in $K$.
+    \item $C_4$ if $d$ is not a square in $K$ and $(b^2-4d)d$ is a square in $K$.
+    \item $D_8$ if both $d$ and $(b^2-4d)d$ are not squares in $K$.
+\end{enumerate}
+\end{corollary}
+
+\noindent \textbf{Proof:} Discriminant $D_f = 16d(b^2-4d)^2$ and the resolvent cubic is reducible:
+\[ X^3 - bX^2 - 4dX + 4bd = (X-b)(X^2-4d) \]
+\begin{corollary}
+When $n$ is nonzero and not a perfect square integer in $\Z$, then:
+\begin{enumerate}[label=(\roman*)]
+    \item $[\Q(\sqrt{n+\sqrt{n}}) : \Q] = 4$
+    \item $\Q(\sqrt{n+\sqrt{n}}) / \Q$ is Galois $\iff n = m^2+1$ for some $m \in \mathbb{N}$
+    \item If $n = m^2+1$, then the Galois group of (ii) is $C_4$ and is $D_8$ otherwise.
+\end{enumerate}
+\end{corollary}
+
+\newpage
+
+% =========================================================
+% SECTION 5: MODULAR TECHNIQUES
+% =========================================================
+\section{Dedekind's Theorem and Chebotarev's Theorem}
+
+Dedekind's theorem uses the factorisation of a polynomial mod $p$ to tell whether its Galois group over $\Q$ contains permutations with particular cycle structure and eliminate certain possibilities.
+
+\begin{theorem}[Dedekind]
+Let $f(x) \in \Z[x]$ be monic and irreducible over $\Q$ with $\deg f = n$. Take a prime $p$ not dividing $D_f$, let the monic irreducible factorisation of $f(x) \pmod p$ be:
+\[ f(x) \equiv \pi_1(X) \dots \pi_k(X) \pmod p \]
+Set $d_i = \deg \pi_i(X)$, so $d_1 + \dots + d_k = n$. Then, the Galois group of $f$ over $\Q$, $\Gal(L/\Q)$, where $L$ is the splitting field of $f$ over $\Q$ contains a permutation of type $(d_1, \dots, d_k)$.
+\end{theorem}
+
+\begin{example}
+Let $f(x) = x^4 - x - 1$ over $\Q$, its discriminant $D_f = -283$, which is not a rational square. Thus, its Galois group is either $S_4, D_8$ or $C_4$. Take $p=7 \nmid D_f$, we have:
+\[x^4 - x - 1 \equiv (x+4)(x^3+3x^2+2x+5) \pmod 7 \]
+So, the Galois group of $f$ contains a cycle type $(1,3)$. From the table of cycle types on Page 1, only $S_4$ and $A_4$ have cycle type $(1,3)$. Since $D_f$ is not a square, we must have $\Gal(L/\Q) \cong S_4$.
+\end{example}
+\vspace{1em}
+
+\noindent \textit{Note:} For a very depressed quintic, $f = X^5 + aX + b$, we have $D_f = 256a^5 + 3125b^4$.
+
+\begin{example}
+The polynomial $X^5 + 20X + 16$ has discriminant $2^{16} \times 5^6$. It is irreducible modulo 3, so $X^5 + 20X + 16$ is irreducible over $\Q$. Take $p=7$, we have the factorisation
+\[ X^5 + 20X + 16 \equiv (X-4)(X-5)(X^3+2x^2+5X+5) \pmod 7 \]
+So, the Galois group of $f$ has cycle type $(1,1,3)$, so either the Galois group is $S_5$ or $A_5$. Since $D_f$ is a square, $\Gal(L/\Q) \cong A_5$.
+\end{example}
+
+\vspace{1.5em}
+\noindent Chebotarev's theorem serves as a converse to Dedekind's theorem.
+\begin{theorem}[Chebotarev]
+Let $f(X) \in \Z[X]$ be monic, irreducible over $\Q$ of degree $n$. If an automorphism in the Galois group of $f(X)$ over $\Q$ permutes the roots of $f(X)$ with cycle type $(d_1, \dots, d_k)$, then there are infinitely many primes $p \nmid D_f$ such that we have the monic irreducible factorisation $f(X) \equiv \pi_1(X) \dots \pi_k(X) \pmod p$ where $\pi_i(X)$ are distinct and $d_i = \deg(\pi_i(X))$.
+\end{theorem}
+
+\newpage
+
+% =========================================================
+% SECTION 6: KRONECKER - WEBER
+% =========================================================
+\section{Kronecker-Weber}
+
+\begin{theorem}[Kronecker-Weber]
+    Every finite Abelian extension of $\Q$ is contained in a cyclotomic field $\Q(\zeta_n)$.
+\end{theorem}
+
+\noindent \textit{Note:} This theorem implies every finite cyclic extension of $\Q$ can be obtained by adjoining some roots of unity.
+
+\vspace{1em}
+\noindent Given a cyclic extension $K/\Q$ of degree $d$, Kronecker-Weber guarantees an integer $n$ such that $K \subseteq \Q(\zeta_n)$. We can generate $K$ by taking $\Q(\zeta_n)$ and select an appropriate fixed field under a subgroup of $(\Z/n\Z)^\times$ of order $d$. The multiplicative group $(\Z/n\Z)^\times$ is cyclic, so its subgroups correspond to Abelian subextensions of order $d$.
+
+\subsection*{Recipe for Constructing Cyclic Extensions of $\Q$ of Degree $d$}
+
+\begin{enumerate}
+    \item By Dirichlet, take a prime $p \equiv 1 \pmod d$, so $(\Z/p\Z)^\times$ is cyclic with order $p-1$ and $d \mid p-1$.
+    \item We have $\Gal(\Q(\zeta_p)/\Q) \cong (\Z/p\Z)^\times$. Since $d \mid p-1$, there is a unique subgroup $H$ of $(\Z/p\Z)^\times$ of order $\frac{p-1}{d}$. The fixed field $K = \Q(\zeta_p)^H$ satisfies $[K:\Q] = d$ and $\Gal(K/\Q)$ is cyclic of order $d$, so $K$ is a cyclic extension of degree $d$.
+    
+    \textit{Note:} By Fundamental Theorem of Galois Theory, we have a $1-1$ correspondence between subgroups $H \le \Gal(L/K)$ and intermediate fields $K \subseteq F \subseteq L$. In this case, $L = \Q(\zeta_p)$, $K = \Q$ and $L^H = \Q(\zeta_p)^H$.
+
+    \item Take a primitive root of $p$, say $g$. Thus, $g$ generates $(\Z/p\Z)^\times$ and the subgroup $H$ is $\langle g^d \rangle$ having order $k$. The cosets of $H$ in $(\Z/p\Z)^\times$ give $d$ disjoint sets:
+    \[ C_j = g^j H = \{ g^{j+dl} \pmod p \mid 0 \le l \le k-1 \}, \quad j = 0, \dots, d-1 \]
+    Define the Gauss periods $\eta_j = \sum_{a \in C_j} \zeta_p^a$. It is a fact that each $\eta_j$ lies in the fixed field. Take $\eta = \eta_j$ for a convenient choice of $0 \leq j \leq d-1$.
+    
+    \item $\Q(\eta)$ is the desired cyclic extension of degree $d$. Finally, calculate the minimal polynomial of $\eta$.
+\end{enumerate}
+
+\begin{example}[$d=3$]
+Take $p=7$ and primitive root $g=3$. Subgroup $H = \langle 3^3 \rangle = \langle 6 \rangle = \{1, 6\} \pmod 7$.
+Cosets: $3^1H = \{3, 4\}$, $3^2H = \{2, 5\}$.
+\begin{itemize}
+    \item If $H = \{1, 6\}$, $\eta = \zeta_7^1 + \zeta_7^6 = \zeta_7 + \zeta_7^{-1} = 2\cos \frac{2\pi}{7}$
+    \item If $H = \{3, 4\}$, $\eta = \zeta_7^3 + \zeta_7^4 = \zeta_7^3 + \zeta_7^{-3} = 2\cos \frac{6\pi}{7}$
+    \item If $H = \{2, 5\}$, $\eta = \zeta_7^2 + \zeta_7^5 = \zeta_7^2 + \zeta_7^{-2} = 2\cos \frac{4\pi}{7}$
+\end{itemize}
+$\Rightarrow K = \Q(\eta)$ is a cyclic extension of degree 3. (The minimal polynomial for $\eta$ is $x^3+x^2-2x-1$ for all three cases).
+\end{example}
+
+\begin{example}[$d=4$]
+Take $p=5$. $(\Z/5\Z)^\times$ is cyclic order 4. Take $\eta = \zeta_5$, minimal poly $x^4+x^3+x^2+x+1$. So, $\Q(\zeta_5)$ is cyclic of degree 4.
+\end{example}
+
+% =========================================================
+% SECTION 7: REDUCIBLE
+% =========================================================
+\section{Galois Groups for Reducible Polynomials}
+$\rightarrow$ Hard as hell.
+
+\vspace{1em}
+\noindent Suppose $f = f_1 f_2 \dots f_m \in K[x]$ where $f_i$ are monic, irreducible factors. Let $L$ be the splitting field of $f$ and $L_i$ be the splitting field of $f_i$.
+\[ \Gal(L/K) \subseteq \Gal(L_1/K) \times \dots \times \Gal(L_m/K) \]
+If the splitting fields have no intersection (i.e., $L_i \cap L_j = \emptyset$ for any $i,j$), then the above becomes an isomorphism.
+
+\begin{example}
+$f(x) = (x^2-3)(x^3-2)$ over $\Q$.
+\begin{itemize}
+    \item $L_2$: $x^3-2$ has discriminant $-108$, so $\Gal(L_2/\Q) \cong S_3$.
+    \item $L_1$: $x^2-3 = (x-\sqrt{3})(x+\sqrt{3})$, so $\Gal(L_1/\Q) \cong C_2$.
+\end{itemize}
+Since $\Q(\sqrt[3]{2}) \cap \Q(\sqrt{3}) = \emptyset$, then $\Gal(L/\Q) \cong C_2 \times S_3$.
+\end{example}
+
+\end{document}
